@@ -1,15 +1,39 @@
-# EventHub — Event and Participant Management System
+# EventHub — Event and Participant Management
 
-> Advanced web programming project (Labs 7–10)  
-> Stack: Django REST Framework · Node.js/Express · React/Vite
+[![Live Demo](docs/live-demo.svg)](https://eventhub-ten-blond.vercel.app/demo) &nbsp; **Try guest mode without signing in.**
 
----
+Plan events, register participants and manage waitlists from a React dashboard. The same frontend supports two REST backends built with Django REST Framework and Node.js/Express.
 
-## [Try the guest demo](https://eventhub-ten-blond.vercel.app/demo)
+[Guest walkthrough](#guest-walkthrough) · [Architecture](#overall-architecture) · [Local setup](#installation-and-startup) · [API comparison](#django-vs-nodejs-comparison)
 
-No account is needed. Open **Applied AI Workshop**, select a sample participant and register them. Open **Design Systems Lab** to try the waitlist. You can also create, edit and delete events and participants. Use fictional information only.
+![EventHub dashboard showing five sample events, eight participants and twelve registrations](docs/dashboard.png)
 
-The React dashboard uses a separate in-browser service on `/demo` routes. It never authenticates as an editor or sends guest records to the Django or Node APIs. Sample changes survive refresh in session storage when available. Reset restores the examples. Exit clears guest data and returns to [sign in](https://eventhub-ten-blond.vercel.app/login). Run `node --test` in `react_frontend` to check the guest service.
+## Guest walkthrough
+
+1. **Register a participant.** Open **Applied AI Workshop**, select a sample participant and click **Register**.
+2. **Try the waitlist.** Open **Design Systems Lab**. All three seats are taken. Select a participant and click **Join waitlist**.
+3. **Free a seat.** Unregister a confirmed participant and watch the first person on the waitlist move to **Registered**.
+
+<details>
+<summary><strong>View screenshots of event filters and waitlist management</strong></summary>
+
+### Event management
+
+Filter events by date and status, compare participant counts or create a new event.
+
+![Event list with date and status filters, locations and participant counts](docs/events.png)
+
+### Registration and capacity
+
+After a guest joins the waitlist, the lab still has three confirmed participants and now has two people waiting.
+
+![Design Systems Lab at capacity with a waitlist confirmation and separate Registered and Waitlist labels](docs/waitlist.png)
+
+</details>
+
+**Guest data stays in your tab.** Use fictional details only. Changes survive refresh when session storage is available. **Reset demo** restores the sample records. **Exit demo** clears them and returns to [sign in](https://eventhub-ten-blond.vercel.app/login).
+
+The `/demo` routes use an in-browser service. They never authenticate as an editor or send guest records to either API. Run `node --test` in `react_frontend` to test the guest service.
 
 ## Table of contents
 
