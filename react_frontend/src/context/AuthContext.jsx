@@ -1,9 +1,16 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { demo } from '../services/demo';
 import api from '../services/api';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  if (!demo) return <AccountProvider>{children}</AccountProvider>;
+  const guest = { user: { username: 'Guest' }, isGuest: true, isEditor: true, loading: false };
+  return <AuthContext.Provider value={guest}>{children}</AuthContext.Provider>;
+}
+
+function AccountProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 

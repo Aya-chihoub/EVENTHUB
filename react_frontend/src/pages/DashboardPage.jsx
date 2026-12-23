@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { useFetch } from '../hooks/useFetch';
 import { eventsService, participantsService, registrationsService } from '../services/events';
 
@@ -12,6 +14,7 @@ const StatCard = ({ label, value, color }) => (
 );
 
 export default function DashboardPage() {
+  const { isGuest } = useAuth();
   const { data: events } = useFetch(() => eventsService.getAll());
   const { data: participants } = useFetch(() => participantsService.getAll());
   const { data: registrations } = useFetch(() => registrationsService.getAll());
@@ -25,7 +28,16 @@ export default function DashboardPage() {
   return (
     <div>
       <h1 style={{ marginTop: 0, color: '#1e293b' }}>Dashboard</h1>
-      <div style={{ display: 'flex', gap: 16, marginBottom: 32, flexWrap: 'wrap' }}>
+      {isGuest && (
+        <div className="guest-intro">
+          <div>
+            <h2>Run your first event</h2>
+            <p>Open a published event to register a participant. When the last seat fills, try adding someone to the waitlist.</p>
+          </div>
+          <Link to="/events">Manage events →</Link>
+        </div>
+      )}
+      <div className="dashboard-stats" style={{ display: 'flex', gap: 16, marginBottom: 32, flexWrap: 'wrap' }}>
         <StatCard label="Total Events" value={eventsArr.length} color="#3b82f6" />
         <StatCard label="Published Events" value={upcoming} color="#10b981" />
         <StatCard label="Participants" value={participantsArr.length} color="#8b5cf6" />
@@ -48,7 +60,9 @@ export default function DashboardPage() {
             <tbody>
               {eventsArr.slice(0, 5).map(event => (
                 <tr key={event.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '10px 12px' }}>{event.title}</td>
+                  <td style={{ padding: '10px 12px' }}>
+                    <Link to={`/events/${event.id}`} style={{ color: '#1d4ed8' }}>{event.title}</Link>
+                  </td>
                   <td style={{ padding: '10px 12px', color: '#64748b' }}>
                     {new Date(event.start_date).toLocaleDateString()}
                   </td>

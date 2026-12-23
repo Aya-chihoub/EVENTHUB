@@ -70,6 +70,10 @@ export default function LoginPage() {
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
+        <div className="guest-entry">
+          <a href="/demo">Try guest demo →</a>
+          <p>Explore events and register sample participants without an account.</p>
+        </div>
       </div>
     </div>
   );

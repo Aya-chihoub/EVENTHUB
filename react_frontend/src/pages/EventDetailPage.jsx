@@ -11,7 +11,7 @@ const STATUS_OPTIONS = ['draft', 'published', 'cancelled', 'completed'];
 export default function EventDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { isEditor } = useAuth();
+  const { isEditor, isGuest } = useAuth();
   const [selectedParticipant, setSelectedParticipant] = useState('');
   const [regError, setRegError] = useState('');
   const [regSuccess, setRegSuccess] = useState('');
@@ -102,6 +102,7 @@ export default function EventDetailPage() {
       });
       setEditing(false);
       reload();
+      if (isGuest) reloadParticipants();
     } catch (err) {
       setEditError(getApiErrorMessage(err, 'Could not save changes to this event.'));
     } finally {
@@ -234,9 +235,9 @@ export default function EventDetailPage() {
       <div style={{ background: 'white', borderRadius: 10, padding: '1.5rem', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
         <h2 style={{ marginTop: 0, color: '#1e293b' }}>Participants ({participants.length})</h2>
 
-        {isEditor && !event.is_full && (
+        {isEditor && (isGuest ? event.status === 'published' : !event.is_full) && (
           <div style={{ display: 'flex', gap: 10, marginBottom: 20 }}>
-            <select value={selectedParticipant} onChange={(e) => { setSelectedParticipant(e.target.value); setRegSuccess(''); }}
+            <select aria-label="Participant to register" value={selectedParticipant} onChange={(e) => { setSelectedParticipant(e.target.value); setRegSuccess(''); }}
               style={{ flex: 1, padding: '8px 12px', borderRadius: 6, border: '1px solid #d1d5db' }}>
               <option value="">Select a participant to register...</option>
               {available.map(p => (
@@ -245,7 +246,7 @@ export default function EventDetailPage() {
             </select>
             <button onClick={handleRegister} disabled={!selectedParticipant || regLoading}
               style={{ background: '#3b82f6', color: 'white', border: 'none', borderRadius: 6, padding: '8px 20px', cursor: 'pointer', fontWeight: 600, opacity: !selectedParticipant ? 0.5 : 1 }}>
-              {regLoading ? 'Registering...' : 'Register'}
+              {regLoading ? 'Registering...' : event.is_full ? 'Join waitlist' : 'Register'}
             </button>
           </div>
         )}

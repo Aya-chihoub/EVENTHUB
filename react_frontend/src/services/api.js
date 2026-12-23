@@ -1,3 +1,4 @@
+import { guestMode } from './demo';
 import axios from 'axios';
 
 const BASE_URL = import.meta.env.VITE_API_URL || '/api';
@@ -8,6 +9,7 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  if (guestMode) throw new Error('Production API is disabled in the demo.');
   const token = localStorage.getItem('access_token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;

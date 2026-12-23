@@ -5,6 +5,12 @@
 
 ---
 
+## [Try the guest demo](https://eventhub-ten-blond.vercel.app/demo)
+
+No account is needed. Open **Applied AI Workshop**, select a sample participant and register them. Open **Design Systems Lab** to try the waitlist. You can also create, edit and delete events and participants. Use fictional information only.
+
+The React dashboard uses a separate in-browser service on `/demo` routes. It never authenticates as an editor or sends guest records to the Django or Node APIs. Sample changes survive refresh in session storage when available. Reset restores the examples. Exit clears guest data and returns to [sign in](https://eventhub-ten-blond.vercel.app/login). Run `node --test` in `react_frontend` to check the guest service.
+
 ## Table of contents
 
 1. [Project overview](#project-overview)
